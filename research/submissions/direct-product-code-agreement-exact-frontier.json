@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Direct-product code exact frontier for WHIR proximity: agreement amplifies as A^k, distance classified (formal)",
+  "claim": "For a domain list D of length n and two messages f g, the k-fold direct-product encoding records the message values on every k-tuple of domain points. If A is the base agreement count of f and g on D, the agreement count of the two direct-product encodings is exactly A^k out of exactly n^k tuples, so the distance is exactly n^k - A^k. The base extremes are classified exactly: A = n iff f and g agree at every domain point, and A = 0 iff they agree nowhere. For k >= 1 and A < n the distance is at least n^k - (n-1)^k, with equality iff A = n - 1, i.e. the messages differ at exactly one domain point; this is the exact minimum-distance frontier of the direct-product code. Finally agreement amplifies past every constant factor: if A < n then for every m there is a k with A^k * m < n^k, so the agreement fraction (A/n)^k eventually beats 1/m. All statements are exact equalities or iff classifications, with no hidden constants.",
+  "novelty": "New structural family for this track: direct-product codes, the agreement-amplification construct behind proximity testing and query soundness for WHIR/leanPCS-style polynomial commitments. Swept 2026-12-15: 589 credited research-branch slugs, bricks index (549 verified-ethereum bricks, generated 2026-12-14), 1340 open PR titles, and merged-PR search contain no direct-product, agreement-amplification, or tensor-power result. This is not a parameter slice or a readout combination: it is the complete exact frontier of the construction (agreement power law, exact distance, minimum-distance equality classification, and amplification past every constant factor) for arbitrary domain, alphabet, messages, and tuple length k.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #1866, WHIR matrix tensor product code frontier (distance dA*dB sharp, cross-erasure recovery)",
+      "relationship": "Nearest neighbour: tensor product code, where a matrix is a codeword iff every row and column lies in the component codes and distance multiplies. Direct product is a different composition: one message evaluated on all k-tuples, agreement count powers A^k, distance n^k - A^k, minimum-distance equality iff the messages differ once. Neither result implies the other."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #2341, leanPCS concatenated-code distance frontier (outer x inner distance multiplies)",
+      "relationship": "Concatenated code: outer symbols substituted by inner codewords, distance product d_out*d_in. Direct product has no inner/outer code pair; a single message is replicated over k-tuples and the exact frontier is the agreement power law with its equality classification, not a distance product."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PRs #2308 and #2321, parallel repetition challenge-sharing frontiers",
+      "relationship": "Parallel repetition of interactive/Fiat-Shamir challenges: soundness exponent equals the number of independent blocks. Here there is no protocol or challenge; the object is the direct-product code itself and its exact agreement/distance frontier, which is the coding-theoretic quantity such amplification arguments consume."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #1387, WHIR/leanPCS list decoding beyond unique radius (Johnson bound, sharp)",
+      "relationship": "Johnson list-decoding bound for a general code near a received word. This result computes the exact distance spectrum input for one specific code family (direct product) including which message pairs attain the minimum distance; it does not bound list sizes."
+    }
+  ],
+  "research_direction": "Direct-product codes for WHIR/leanPCS proximity: exact agreement amplification, distance frontier, equality classification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/09077299X",
+        "title": "New Direct-Product Testers and 2-Query PCPs",
+        "authors": [
+          "Russell Impagliazzo",
+          "Valentine Kabanets",
+          "Avi Wigderson"
+        ],
+        "relationship": "Defines the direct-product code of a function (values on all k-tuples) and its role in proximity testing and hardness amplification, the construction whose exact agreement/distance frontier is formalized here.",
+        "priority_evidence": "The direct-product code is the standard agreement-amplification construct behind proximity testing, which is the core soundness mechanism of WHIR/leanPCS polynomial commitments on this track. Its exact agreement power law, minimum-distance frontier, and equality classification are the quantities query-amplification arguments consume, and no direct-product result exists in the track credited, bricks, open, or merged records as of 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Direct-product codes are absent from this track's credited slugs (589), bricks (549 verified-ethereum), open PR titles (1340), and merged search (swept 2026-12-15), while sibling compositions (tensor product #1866, concatenated #2341, interleaved covering #2323) are present. Modeling tuples as lists over an arbitrary domain list gives exact counts by induction on k with core Lean only: agreement A^k, total n^k, distance n^k-A^k, minimum-distance equality iff A=n-1 via strict monotonicity of powers, and amplification past every constant factor via a Bernoulli bound (A+1)^(k+1) >= A^(k+1)+(k+1)A^k."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/direct-product-code-agreement-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 core only (imports []): extract artifact source, run lean --trust=0; exit code 0 and #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the direct-product model (tuple lists over an arbitrary domain list, base agreement count), the exact agreement power law and distance formula, the minimum-distance frontier with equality classification, the amplification-past-every-constant-factor bound via a Bernoulli estimate, and verified locally with exact axioms in core Lean."
+  },
+  "limitations": "Counts are over the tuple list of a finite domain list D (repeated domain points count with multiplicity, as in the list model); messages are arbitrary functions into a decidable-equality alphabet. It does not prove direct-product testing/list-decoding theorems (agreement of an arbitrary received word with the code), which need the Impagliazzo-Kabanets-Wigderson machinery, nor a rate-optimal derandomized variant."
+}
