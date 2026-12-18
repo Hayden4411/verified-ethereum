@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM VerifierProgram trailing proof bytes: exact acceptance iff and first-failure precedence (0 hypotheses)",
+  "claim": "For the pinned leanVM@7784c66c verifier language (Statement.Verifier.Transcript VerifierProgram/run/runProof over an arbitrary Keccak-state permutation in the identity monad, hence in particular the deployed Keccak-f[1600] verifier), acceptance holds iff the run succeeds with no proof byte left over: a successful run with trailing bytes is always rejected, never accepted, so the wire format is non-malleable at the run level. Each instruction's rejection is classified exactly with first-failure precedence: read and grind reject first on a short proof (under 16 front bytes) or a waiting ground challenge, before any absorb; grind checks proof-of-work only after the nonce is absorbed and permuted; commit rejects on a waiting ground challenge or either short half (under 32 front bytes total) before any root is recorded; query rejects an out-of-range commitment index before consuming any byte, otherwise the Merkle opening check decides; ret leaves every trailing byte untouched, fail rejects at once, and sample never rejects at its own step. No hypotheses on the permutation, program, seed, or proof.",
+  "novelty": "Swept all 932 open PR titles in this track on 2026-12-14: trailing/unconsumed proof-byte titles are zero and first-failure/precedence titles are four, none about run-level byte exhaustion. Nearest neighbours are #1913 (VerifierProgram combinator equations: bind/readScalars/grindProofOfWork/require, no run semantics), #1401 (commitStack short-proof rejection inside one construction), and #1818 (bulk read/sample). Upstream states the definitions and the design intent that the proof is read at both ends with none left over, but no theorem: this is the first exact acceptance iff for runProof with the trailing-byte rejection direction, plus the per-instruction first-failure precedence (short proof vs waiting ground challenge vs proof-of-work vs opening) with exact front-byte thresholds 16/16/32, which is the boundary a node implementer needs to order checks and to know no padding or trailing-byte malleability exists.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #1913, leanVM verifier program combinators are exact (open)",
+      "relationship": "Nearest neighbour: intrinsic combinator equations for VerifierProgram. This result is the run/runProof semantics: acceptance iff with trailing-byte rejection and per-instruction first-failure precedence, which #1913 does not state."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum milestone ve-leanvm-verifier-wire-and-merkle (run_verifierProgram_wire_partition_and_openings)",
+      "relationship": "Registered milestone on wire partition and openings. This result does not claim the milestone statement; it proves the acceptance/exhaustion iff and rejection precedence, a different characterization that does not partition the wire bytes."
+    },
+    {
+      "reference": "leanEthereum/leanVM@7784c66c formal/Statement/Verifier/Transcript.lean (VerifierProgram, run, runProof)",
+      "relationship": "Pinned upstream definitions this theorem is stated over; upstream documents the none-left-over design intent in prose, not as a proved acceptance iff or rejection taxonomy."
+    }
+  ],
+  "research_direction": "leanVM/leanPCS verifier wire exactness: proof-byte exhaustion, non-malleability, and check-order precedence",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM, pinned commit 7784c66c (Policy v7 EthLib stack)",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned library exposing Statement.Verifier.Transcript VerifierProgram/run/runProof; theorem stated directly over its definitions.",
+        "priority_evidence": "Policy v7 EthLib pin 7e6e4b91 lake-manifest statement rev 7784c66c30b7dd8e06423058190a7cb4f73511ef, predates this submission."
+      }
+    ],
+    "discovery_basis": "Swept 932 open PR titles on 2026-12-14 for trailing/unconsumed proof-byte and first-failure work (zero trailing hits), read the pinned Transcript definitions, and proved the exact acceptance iff with per-instruction rejection precedence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-verifier-trailing-proof-bytes-taxonomy.json",
+    "reproduce": "Lean 4.36.0, EthLib@7e6e4b91 workspace: extract artifact source, prepend import Statement.Verifier.Transcript, run lake env lean; #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the exact trailing-byte acceptance iff and first-failure precedence theorem over the pinned leanVM VerifierProgram run semantics and its proof; swept open PRs for collision; no upstream code changed."
+  },
+  "limitations": "Run-level statement over an arbitrary permutation in the identity monad: it classifies acceptance and rejection causes of run/runProof exactly, but does not prove WHIR/leanPCS soundness, opening correctness beyond the openWith success/failure dichotomy, the wire byte partition of the registered milestone, or any gas bound. The deployed verifier is the Keccak-f[1600] instance."
+}
