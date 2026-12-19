@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken PSHUFB shuffleBytes mask-fiber exact frontier: bits 4-6 ignored, 128 zero masks vs 8 per select, recovery iff (formal)",
+  "claim": "For the pinned Kraken operation BitVec.shuffleBytes (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), the byte-shuffle behind AvxOperation.pshufb at 128 bits, Contribution.result proves: (1) output byte i is 0 if mask byte i has its top bit set, else byte (mask byte i mod 16) of the source; (2) the output depends on each mask byte only through its top bit and low nibble, so bits 4-6 are exactly ignored; (3) fiber iff: when the 16 source bytes are pairwise distinct and nonzero, two masks give the same output iff at every byte either both top bits are set or both are clear with equal low nibbles -- hence per output byte exactly 128 mask bytes produce zero and exactly 8 produce any given selected source byte; (4) sharpness: flipping mask bit 4 changes the mask but not the output, while flipping the top bit (nonzero source) or a low-nibble bit (distinct source, top bit clear) changes the output; (5) the output is zero iff every mask byte has its top bit set (nonzero source); (6) the identity mask 0x0f0e0d0c0b0a09080706050403020100 returns the source.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide bug-hunting and exact specification of supported top-level entry points across Spec/Security/Bridge/Kraken; shuffleBytes is the semantic core of Kraken's PSHUFB (AvxOperation.pshufb applies it to dst and the mask operand), the byte-shuffle leanVM guest code relies on when Kraken models x86-64 execution. The pinned definition routes through ofLanes with a per-byte index computation; no upstream theorem states which mask bits matter. The quantitative content is the exact mask fiber: of the 256 mask byte values, 128 collapse to the zero output and the remaining 128 split into 16 classes of exactly 8 (bits 4-6 free) selecting the 16 source bytes, and the fiber iff plus single-bit flip witnesses on both sides show this 128-vs-8 frontier is sharp -- exactly what a verifier needs to know which mask bits PSHUFB observes. It is not the lane readback formula: the recovery direction needs distinctness/nonzero hypotheses and characterizes all mask collisions.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3694 (open; predecessor #3452 closed), Kraken lane/ofLanes exact frontier: lane readback, shuffle/blend/align lanes (Kraken.X64.Semantics)",
+      "relationship": "Nearest neighbour and same module: it states lane formulas for shuffleBytes/blendWords/alignBytes/shuffleDwords as ofLanes readbacks. It says nothing about mask observability: no ignored-bits invariance, no fiber/recovery iff, no 128-vs-8 mask class counts, no flip sharpness, no zero-output or identity-mask characterization. This result builds the observability layer above the byte formula and discloses the overlap in component (1)."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3290 (merged, credited 150), Kraken VPTERNLOGD ternaryLogic exact frontier: imm recovery iff all 8 input combos realized",
+      "relationship": "Same module and observability style but a different instruction: VPTERNLOGD truth-table immediate recovery over operand bits. No PSHUFB, shuffleBytes, mask byte, or ignored-bits content."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3529 (merged, credited 150), Kraken VZEROUPPER RegZmms.zeroUpper exact frontier: erase 6144 bits, fiber iff",
+      "relationship": "Register-file state transition for VZEROUPPER in the same module; disjoint from the PSHUFB byte-shuffle mask semantics."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #185 (merged), leanVM table_maps GF(2) byte-matrix and AVX2 vpshufb LUT equivalence",
+      "relationship": "A leanVM lookup-table equivalence mentioning vpshufb in a different codebase area; it does not characterize Kraken's pinned BitVec.shuffleBytes, its mask fibers, or ignored mask bits."
+    },
+    {
+      "reference": "kevaundray/kraken@6930e39c Kraken/X64/Semantics.lean, BitVec.shuffleBytes and AvxOperation.pshufb definitions",
+      "relationship": "Pinned source supplying the anchor definition only; upstream states no byte formula, invariance, fiber, or sharpness theorem for shuffleBytes."
+    }
+  ],
+  "research_direction": "Kraken x86-64 AVX byte-shuffle exactness: PSHUFB shuffleBytes mask observability, ignored bits and exact fibers at 128 bits",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "title": "Kraken pinned X64 semantics: BitVec.shuffleBytes, AvxOperation.pshufb",
+        "authors": [
+          "kevaundray"
+        ],
+        "relationship": "Pinned definitions supplying the anchor: shuffleBytes builds each output byte via ofLanes, zeroing when the mask byte top bit is set and otherwise selecting a source byte by the mask byte low nibble within the 16-byte block; pshufb applies it to dst and mask.",
+        "priority_evidence": "Sweep 2026-12-19: research artifacts 676 credited slugs (4 Kraken: executable-address, mem-load-store, nat-tobytes, ternarylogic) contain no shuffleBytes/pshufb slug; bricks library 1136 entries contain shuffleBytes/pshufb/alignBytes/blendWords 0 hits; open PR titles 561 (20 Kraken) contain shuffle only in #3452 lane/ofLanes, disclosed in prior_art; merged PR titles 798 contain pshuf only in #185 vpshufb LUT, disclosed; GitHub code search for shuffleBytes in the track repo returns 0. Nearest neighbours disclosed in prior_art."
+      }
+    ],
+    "discovery_basis": "Bit-level foldl invariant for ofLanes at lane width 8: bit j of the fold is the accumulator bit or the placed byte bit exactly when j/8 is in the index list, giving the byte formula by lane extensionality. Invariance and the fiber converse read the byte formula at each position under distinctness/nonzero source bytes; sharpness flips single mask bits (4 ignored, 7 and 0 visible) using lane xor bit lemmas; zero-output and identity-mask follow by lane extensionality. Sweep 2026-12-19 as in priority_evidence; nearest Kraken neighbours #3452/#3290/#3529/#185 disclosed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kraken-pshufb-shufflebytes-mask-fiber-exact-frontier.json",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified in assembled form against exact copies of the pinned BitVec.lane/ofLanes/shuffleBytes definitions (no Kraken package in the local lake env; stub adds no instances or lemmas); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the ofLanes foldl bit invariant and byte formula, mask invariance under top-bit/low-nibble agreement, the fiber converse under distinct nonzero source bytes, single-bit flip sharpness on both sides of the ignored-bits frontier, and the zero-output and identity-mask characterizations; ran the three-gate collision sweep and local stub verification."
+  },
+  "limitations": "The frontier is at 128 bits (the xmm PSHUFB width Kraken's legacy pshufb writes); wider widths repeat the same 16-byte-block selection per block by the pinned definition but are not separately stated. The 128-vs-8 mask class counts are derived in the claim from the formalized fiber iff rather than a formalized cardinality computation, and recovery needs pairwise distinct nonzero source bytes, which the flip witnesses show is sharp in the stated directions."
+}
