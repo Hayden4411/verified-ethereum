@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken CondCode.interp exact frontier: 8 of 16 codes hold, af invisible fiber of 2, counts 48/16/32 over 64 flag states (formal)",
+  "claim": "For the pinned Kraken condition selector CondCode.interp (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), the selector behind the x86-64 jcc, setcc and cmovcc operations, Contribution.result proves: (1) for every StatusFlags state exactly 8 of the 16 condition codes hold; (2) exact fibers: two flag states agree under all 16 codes iff they agree on cf, pf, zf, sf and of, so af is invisible to every code and each fiber is exactly the two af variants; (3) each fiber has a unique representative with af = false; (4) sharpness: flipping af changes no code, while flipping any one of cf, pf, zf, sf, of is detected by the named code c, p, z, s, o respectively; (5) exact distribution over all 64 flag states: be and le hold 48 times, a and g hold 16 times, and each of the other twelve codes holds exactly 32 times.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification and bug-hunting at supported top-level entry points across Spec/Security/Bridge/Kraken; CondCode.interp is the single selector that Kraken's jcc, setcc and cmovcc all consult, so its exact information content bounds what any conditional instruction in the model can distinguish. The quantitative obstacle is that the 16 codes are not 16 independent tests: they collapse to 32 distinguishable flag patterns, exactly half the 64 flag states, because af is invisible, and the holding counts are non-uniform (48 for be/le, 16 for a/g, 32 for the other twelve). The fiber iff, the unique af = false representative, single-flag flip sharpness on both sides, and the per-state count of exactly 8 holding codes pin this collapse exactly rather than restating the sixteen match branches.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4248 (open), Kraken x86-64 control-transfer exact frontier: jcc label iff CondCode",
+      "relationship": "Nearest open neighbour: it characterizes when jcc transfers control in terms of CondCode.interp, but does not determine the selector's fibers, the invisibility of af, the count of holding codes per state, or the 48/16/32 distribution over flag states."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3938 (merged, credited kraken-x64-cmp-condcode-exact-frontier), cmp flags: CondCode decides unsigned and signed order",
+      "relationship": "Credited nearest merged work: flags built by cmp make codes c, z, l decide the two orders. It restricts to cmp-produced flag states and three codes; the present result is over all 64 flag states and all 16 codes, with exact fibers and counts."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4356 (closed), Kraken x86-64 SETcc byte exact frontier: 0/1 indicator byte, flags preserved",
+      "relationship": "SETcc writeback behaviour for a single selected code; no fiber, invisibility, or distribution statement for the selector itself."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4171 (open), Kraken AArch64 SUBS/CondCode exact dichotomy: NZCV decides comparisons",
+      "relationship": "AArch64 NZCV condition codes, a different architecture, flag record and selector; no x86-64 StatusFlags af invisibility or 16-code counts."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4094 (closed), leanVM DecodeX64 decodeCond exact frontier: selector decodes iff below 16",
+      "relationship": "Byte-level decoding of the condition field in leanVM's decoder, not the Kraken semantics selector or its flag fibers."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3290 (merged, credited), Kraken VPTERNLOGD ternaryLogic exact frontier: imm recovery",
+      "relationship": "Same module and recovery/sharpness pattern for a different operation (truth-table immediate); no condition-code or flag-state content."
+    },
+    {
+      "reference": "kevaundray/kraken@6930e39c Kraken/X64/Semantics.lean CondCode.interp and Kraken/X64/Syntax.lean CondCode",
+      "relationship": "Pinned source supplying the anchor definitions only; upstream states no fiber, count, distribution, or sharpness theorem for the selector."
+    }
+  ],
+  "research_direction": "Kraken x86-64 condition-code exactness: CondCode.interp fibers, af invisibility, holding counts and distribution over flag states",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "title": "Kraken pinned X64 semantics: CondCode.interp, StatusFlags",
+        "authors": [
+          "kevaundray"
+        ],
+        "relationship": "Pinned definitions supplying the anchor: CondCode.interp matches the 16 condition codes against StatusFlags fields cf, pf, zf, sf, of (never af), and is consulted by the jcc, setcc and cmovcc branches of Operation.interp.",
+        "priority_evidence": "Sweep 2026-12-22: research tree 906 submission slugs and 867 artifact slugs contain condcode only in the credited cmp-condcode pair; GitHub search in the track repo for CondCode.interp returns 6 PRs (open #4248 jcc, closed decodeCond/setcc/AArch64 entries), open CondCode search returns only #4171 (AArch64) and #4248, merged CondCode search returns only #3586 and credited #3938, and condcode fiber / condcode distribution searches return 0. Nearest neighbours disclosed in prior_art."
+      }
+    ],
+    "discovery_basis": "The sixteen branches mention cf, pf, zf, sf, of but never af, suggesting fibers are exactly af pairs; the eight complementary code pairs force exactly 8 holding codes per state, and counting over the 64 flag states gives the non-uniform 48/16/32 spectrum because be/le are disjunctions and a/g are conjunctions. Proof by flag and code constructor cases plus the fiber iff; sweep 2026-12-22 as in priority_evidence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kraken-condcode-interp-fiber-distribution-exact-frontier.json",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms a subset of propext, Classical.choice, Quot.sound (locally propext only). Locally pre-verified against exact copies of the pinned CondCode, StatusFlags and CondCode.interp definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Identified af invisibility and the non-uniform 48/16/32 holding spectrum of the pinned selector, proved the exact fiber iff, unique af = false representative, single-flag flip sharpness and per-state count of 8, and ran the three-gate collision sweep and local stub verification."
+  },
+  "limitations": "The frontier describes CondCode.interp as pinned over all 64 StatusFlags states: af is invisible because no branch reads it, which matches x86 condition codes never testing AF. It does not adjudicate how cmp, test or arithmetic branches set the flags, nor decoder acceptance of condition encodings, which are separate credited/open topics disclosed in prior_art."
+}
