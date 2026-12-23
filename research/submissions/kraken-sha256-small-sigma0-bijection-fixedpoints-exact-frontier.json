@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken SHA-256 small-sigma0 exact frontier: bijective, kernel {0}, exactly two fixed words, complement defect (formal)",
+  "claim": "For the pinned SHA-256 message-schedule mixer Sha256.σ₀ (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), the mixer Sha256.msg1 applies in every sha256msg1 step, Contribution.result proves: (1) every output word y has exactly one preimage under σ₀, so each fiber has size exactly 1 and the image is all 2^32 words; (2) σ₀ is injective; (3) kernel exactly zero: σ₀ x = 0 iff x = 0; (4) exactly two fixed words: σ₀ x = x iff x = 0 or x = 0x27f42515; (5) complementing the input complements the output up to an exact top-three-bit defect: σ₀ (~~~x) = ~~~(σ₀ x) ^^^ 0xe0000000.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification and bug-hunting at supported top-level entry points across Spec/Security/Bridge/Kraken; Sha256.σ₀ is the small-sigma mixer inside Sha256.msg1, hence inside Kraken's sha256msg1 operation, so whether it loses information bounds what one schedule step can distinguish. The quantitative obstacle is the logical shift x >>> 3, which breaks the rotation equivariance that makes the big-sigma mixers circulant: the inverse is an xor of 32 masked rotations whose composition with σ₀ merges, rotation amount by rotation amount modulo 32, to the identity mask at amount 0 and zero masks elsewhere. Fiber size exactly 1, kernel exactly {0}, a rank-31 fixed-point system with exactly the two solutions 0 and 0x27f42515, and the exact complement defect 0xe0000000 pin this frontier rather than restating the three-term definition or its bit law.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4409 (open), Kraken x86-64 SHA256MSG1/MSG2 exact frontier: schedule lanes, own-lane sigma1 dependency, composed W16-W19 sums",
+      "relationship": "Nearest open neighbour: lane formulas for the msg1/msg2 instructions and the small sigma₁ dependency inside msg2. It states no inverse, injectivity, fiber, kernel, fixed-point or complement result for the σ₀ mixer itself; the present result is the exact bijection and fixed-point frontier of Sha256.σ₀."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4002 (closed), Kraken SHA-NI msg1/msg2 exact fiber iff: invisible-input dichotomy and sharp lane formulas",
+      "relationship": "Instruction-level fiber classification for msg1/msg2 as functions of their 128-bit lane inputs. It does not isolate σ₀, give its inverse, or determine its kernel and fixed words; lane-level fibers do not by themselves imply the mixer alone is invertible."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4413 (open), Kraken SHA-256 Sigma0 exact bit law",
+      "relationship": "Bit-level XOR decomposition of the big-sigma round mixer Σ₀ (rotations 2, 13, 22), a different function from the message-schedule small sigma σ₀ (rotations 7, 18 and shift 3); no inverse, fiber, kernel or fixed-point statement for σ₀."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4622 (closed, checker-limit, merit not judged), Kraken SHA-256 Sigma1 exact inverse frontier: 17-rotation inverse, bijective, kernel {0}, unique preimage",
+      "relationship": "Invertibility of the big-sigma round mixer Σ₁ by a pure rotation xor, which works because Σ₁ is rotation-equivariant. σ₀ contains a logical shift, so no rotation-only inverse exists; the present proof uses masked rotations and additionally determines the exact fixed words and complement defect, which the Σ₁ result does not address for σ₀."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4597 (open), Kraken Sha256.msg2 exact injectivity in the partial sums",
+      "relationship": "Injectivity of msg2 in its partial-sum input, a schedule statement about σ₁; no σ₀ inverse, kernel, fixed-point or complement statement."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-x64-sha-ni-sha256-block-correct (credited)",
+      "relationship": "Credited block-level SHA-NI correctness; a whole-block statement, not the exact inverse/fiber/kernel/fixed-point frontier of the σ₀ mixer."
+    },
+    {
+      "reference": "kevaundray/kraken@6930e39c Kraken/X64/Semantics.lean Sha256.σ₀ and Sha256.msg1",
+      "relationship": "Pinned source supplying the anchor definitions only; upstream states no inverse, injectivity, fiber, kernel, fixed-point or complement theorem for σ₀."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4802 (open), Kraken SHA-256 Sigma0 exact inverse frontier: 17-rotation inverse, bijective, exact iterates",
+      "relationship": "That is the large Sigma0 compression-round mixer (rotations 2/13/22), a different pinned function. The present result is the small sigma0 message-schedule mixer (rotations 7/18, shift 3) used by Sha256.msg1: its exact bijection, kernel {0}, exactly two fixed words and complement defect. No statement about small sigma0 follows from the large-Sigma0 inverse."
+    }
+  ],
+  "research_direction": "Kraken SHA-256 schedule-mixer exactness: Sha256.σ₀ bijective, kernel {0}, exactly two fixed words",
+  "provenance": {
+    "discovery_basis": "σ₀ is xor-linear but not rotation-equivariant because of the x >>> 3 term. Solving the 32x32 GF(2) system gives an inverse that is an xor of 32 masked rotations (one mask per rotation amount); composing masked-rotation lists and merging equal amounts modulo 32 yields the identity mask at amount 0 and zero elsewhere, in both orders. The fixed-point system σ₀ x = x has rank 31 over GF(2) with solution space {0, 0x27f42515}, proved by explicit Gaussian elimination on the 32 bit equations with one free bit. Sweep 2026-12-22 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-22: research tree 972 submission slugs and 933 artifact slugs contain no sigma/msg1/msg2 slug (only credited kraken-x64-sha-ni-sha256-block-correct among sha256 slugs); bricks index generated 2026-12-22 (4,535 bricks) has no Sha256.σ entry; GitHub search in the track repo for σ₀/σ₁/Sha256.σ₀ code returns 0, for msg1 returns only open #4409 and closed #4002, for sigma0 only #4413/#4409/#4002. Nearest neighbours disclosed in prior_art.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definitions supplying the anchor: σ₀ x = x.rotateRight 7 ^^^ x.rotateRight 18 ^^^ x >>> 3, applied by Sha256.msg1 to the next schedule word in every sha256msg1 step.",
+        "title": "Kraken pinned X64 semantics: Sha256.σ₀, Sha256.msg1"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-sha256-small-sigma0-bijection-fixedpoints-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified against an exact copy of the pinned Sha256.σ₀ definition (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Found the 32-masked-rotation inverse of Sha256.σ₀, proved fiber size exactly 1, kernel exactly {0}, exactly two fixed words 0 and 0x27f42515 via bit-equation Gaussian elimination, and the exact complement defect 0xe0000000; ran the three-gate collision sweep and local stub verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes Sha256.σ₀ as pinned, over all 32-bit words: it determines exactly that the mixer is invertible, loses no information, and has exactly two fixed words. It does not adjudicate whole-schedule or whole-block SHA-256 correctness, σ₁, the big-sigma round mixers, or instruction alignment faults, which are separate credited/open topics disclosed in prior_art."
+}
