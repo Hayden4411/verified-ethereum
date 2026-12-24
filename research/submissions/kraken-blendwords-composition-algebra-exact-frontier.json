@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken PBLENDW blendWords exact composition algebra: nested blends collapse by imm or/and, swap mask, sharp (formal)",
+  "claim": "For the pinned word blend BitVec.blendWords (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), the semantics core of AvxOperation.pblendw at 128 bits, Contribution.result proves: (1) output word i is the second operand's word i iff bit i of imm is set, else the first operand's; (2) composition collapses exactly: blend (blend a b i) c j = blend a (blend b c j) (i ||| j); (3) re-blending toward the same operand absorbs by i &&& j and by i ||| j respectively; (4) the two association orders are related by the exact swap mask i &&& ~~~j; (5) a blend equals its left (resp. right) operand iff every selected (resp. unselected) word already agrees; (6) the composition immediate is sharp: distinct i ||| j values are distinguished by some operands.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; BitVec.blendWords is the semantics core AvxOperation.interp applies for pblendw, so how nested blends collapse determines whether a sequence of blend instructions can be replaced by one blend and with which immediate. The quantitative content is the exact immediate algebra: composition is bitwise or, absorption toward a repeated operand is bitwise and/or, swapping association order costs exactly the mask i &&& ~~~j, operand-equality holds iff the selected or unselected words agree, and the composition immediate is sharp. The credited blendWords result classified when two immediates blend alike at fixed operands; it gave no composition, absorption, swap or sharpness law for nested blends, which is the frontier here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-blendwords-imm-fiber-exact-frontier (credited, PR #4376 merged), blendWords exact immediate fiber",
+      "relationship": "Nearest neighbour: it classified, at fixed operands, when two immediates blend alike. It stated no law for nested blends: no composition collapse, no absorption, no swap mask and no sharpness of a composition immediate. The present result is that composition algebra."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4360 (closed, unmerged), Kraken x86-64 PBLENDW legacy word-blend exact frontier",
+      "relationship": "Legacy-instruction level word-blend frontier including register/upper-bit behaviour. The present result is at the pinned BitVec.blendWords function itself and is about nested-blend collapse, not legacy write behaviour."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-lane-oflanes-exact-frontier (credited), lane/ofLanes readback and mask reconstruction",
+      "relationship": "Generic lane codec exactness used only as background. It does not mention blendWords, immediates, or nested blends."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-x64-maplanes-exact-frontier (credited), mapLanes lane action, composition and fiber",
+      "relationship": "Composition law for the unary lane map mapLanes. blendWords is a binary, immediate-selected operation; its composition immediate algebra (or/and/swap mask) is not a consequence of the mapLanes law and is not stated there."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-ternarylogic-imm-recovery-exact-frontier (credited), ternaryLogic immediate recovery",
+      "relationship": "Immediate recovery for the three-input truth-table operation. Different anchor and different question: recovery of one immediate versus collapse of nested blends."
+    }
+  ],
+  "research_direction": "Kraken x86-64 AVX blend exactness: blendWords nested-blend composition algebra, absorption, swap mask, sharpness",
+  "provenance": {
+    "discovery_basis": "Word i of a blend is selected by bit i of imm, so a nested blend selects per word by a Boolean formula in the two immediate bits; evaluating that formula gives or for composition, and/or for absorption toward a repeated operand, and i &&& ~~~j for swapping association order. Sharpness uses operands 0 and all-ones so the output word reads back the composition bit. Sweep 2026-12-23 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-23: research tree has 1035 submission and 996 artifact slugs; blend appears only in kraken-blendwords-imm-fiber-exact-frontier, composition/hamming-style slug hits 0; no bricks.json in the research tree, so credited slugs plus PR titles are the substitute index. GitHub search in the track repo: blendWords 6 PRs (#4376 credited imm fiber, #3822 closed duplicate, #4360 closed legacy PBLENDW, #4892/#3452/#3694 shuffle/lane), blendWords composition 0, blend composition 0, theorem name blend_or_comp 0. Nearest neighbours disclosed in prior_art.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: blendWords picks word i from the second operand iff bit i mod 8 of imm is set, applied by AvxOperation.interp for pblendw.",
+        "title": "Kraken pinned X64 semantics: BitVec.blendWords, AvxOperation.pblendw"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-blendwords-composition-algebra-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified against exact copies of the pinned BitVec.lane, BitVec.ofLanes and BitVec.blendWords definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Classified pinned BitVec.blendWords at 128 bits: exact nested-blend composition algebra (or-composition, and/or absorption, swap mask i &&& ~~~j), operand-equality iff selected/unselected words agree, and sharpness of the composition immediate; proved all components in Lean 4.36.0 with axioms exactly propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes BitVec.blendWords as pinned at 128 bits, over all operands and immediates: it determines exactly how nested blends collapse, when a blend equals an operand, and that the composition immediate is sharp. It does not address 256/512-bit selector repetition, parser or encoding acceptance of pblendw forms, memory-operand faults, legacy upper-bit preservation, or any other AVX operation."
+}
