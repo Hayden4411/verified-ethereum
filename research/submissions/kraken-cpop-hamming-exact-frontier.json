@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken cpop_ exact Hamming frontier: xor/and identity, sharp triangle equality iff, disjoint additivity (formal)",
+  "claim": "For the pinned set-bit count BitVec.cpop_ (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), used by StatusFlags.from_result for the parity flag, writing pop x for (x.cpop_).toNat at every width w, Contribution.result proves: (1) pop x + pop y = pop (x ^^^ y) + 2 * pop (x &&& y); (2) pop (x ||| y) + pop (x &&& y) = pop x + pop y; (3) pop (~~~x) + pop x = w; (4) the sharp triangle identity pop (x ^^^ y) + pop (y ^^^ z) = pop (x ^^^ z) + 2 * pop ((x ^^^ y) &&& (y ^^^ z)); (5) hence the triangle inequality, with equality iff (x ^^^ y) &&& (y ^^^ z) = 0; (6) disjoint additivity pop (x ^^^ y) = pop x + pop y iff x &&& y = 0; (7) the parity law pop (x ^^^ y) % 2 = (pop x + pop y) % 2; (8) pop (x ^^^ y) = 0 iff x = y.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; BitVec.cpop_ is the count StatusFlags.from_result feeds into the parity flag, so its exact algebra determines how parity and flag computations compose under xor/and/or of results. The quantitative content is the exact Hamming algebra at every width: the xor/and identity with coefficient 2, inclusion-exclusion, the complement law, the sharp triangle identity whose defect term is exactly 2 * pop ((x ^^^ y) &&& (y ^^^ z)) with equality iff that term vanishes, disjoint additivity iff, and the parity law. The credited cpop_ result gave sharpness of the count range and that pf is low-byte even parity; it stated none of these composition identities or equality classifications. Open PR #5028 instead verifies a concrete SWAR instruction sequence computes cpop_; it does not classify how the count composes.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-cpop-parity-flag-exact-frontier (credited, PR #3539 merged), cpop_ set-bit count sharp at every width, pf is exactly low-byte even parity",
+      "relationship": "Nearest neighbour: range sharpness of the count and the parity-flag reading. It gave no identity relating counts of xor/and/or/complement, no triangle defect term and no equality classification. The present result is that Hamming algebra."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3796 (closed), Kraken x86-64 partial-register exact frontier",
+      "relationship": "Register readback widths; mentions cpop_ only in passing through flag computation. No count algebra."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3929 (closed), Kraken x86-64 DEC/NEG exact flag frontier",
+      "relationship": "Flag behaviour of DEC/NEG. It does not state how cpop_ composes under bitwise operations."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-ternarylogic-imm-recovery-exact-frontier (credited), ternaryLogic immediate recovery",
+      "relationship": "Bitwise-operation exactness for a different anchor (ternaryLogic) and question (immediate recovery), not set-bit counting."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5028 (open), Kraken x64 SWAR popcount sequence computes BitVec.cpop_",
+      "relationship": "Neighbouring open work on the same pinned count: it verifies a 19-instruction SWAR sequence returns cpop_ of the input. It states no xor/and/or/complement composition identity, triangle defect term, disjoint-additivity criterion or parity law; the present result is that width-uniform Hamming algebra."
+    }
+  ],
+  "research_direction": "Kraken x86-64 flag-count exactness: cpop_ Hamming identities, sharp triangle equality, disjoint additivity, parity",
+  "provenance": {
+    "discovery_basis": "Per bit, the four cases of (x_i, y_i) give pop contributions satisfying x + y = xor + 2 * and and or + and = x + y; summing over positions gives the identities at every width. The triangle defect is per-bit twice the indicator that y differs from both x and z, which is exactly the set-bit count of (x ^^^ y) &&& (y ^^^ z). Sweep 2026-12-23 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-23: research tree has 1035 submission and 996 artifact slugs; cpop/parity appear only in kraken-cpop-parity-flag-exact-frontier, hamming/popcount slug hits 0; no bricks.json in the research tree, so credited slugs plus PR titles are the substitute index. GitHub search in the track repo: cpop_ 4 PRs (#3539 credited sharpness/pf parity, #3796/#3929/#4095 flag/register neighbours), cpop hamming 0, hamming Kraken 0, theorem name bitSum_hamming 0. Nearest neighbours disclosed in prior_art.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: cpop_ counts set bits via cpopNatRec_ and is used by StatusFlags.from_result to compute the parity flag pf from the low byte.",
+        "title": "Kraken pinned X64 semantics: BitVec.cpop_, StatusFlags.from_result"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-cpop-hamming-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified against exact copies of the pinned BitVec.cpopNatRec_ and BitVec.cpop_ definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Classified pinned BitVec.cpop_ at every width: exact Hamming xor/and identity, inclusion-exclusion, complement law, sharp triangle identity with equality iff (x ^^^ y) &&& (y ^^^ z) = 0, disjoint additivity iff, parity law and pop (x ^^^ y) = 0 iff x = y; proved all components in Lean 4.36.0 with axioms exactly propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes BitVec.cpop_ as pinned at every width: it determines exactly how the set-bit count composes under xor, and, or and complement, when the triangle inequality is an equality, and when disjoint additivity and the parity law hold. It does not address popcnt instruction encoding or parser acceptance, flag computation beyond the count itself, or any other Kraken operation."
+}
