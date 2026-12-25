@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken replaceLow exact composition algebra: nested writes collapse, commute iff overlap agrees, fiber/image/sharp (formal)",
+  "claim": "For the pinned partial-register write BitVec.replaceLow (Kraken.X64.Semantics, kevaundray/kraken@6930e39c), the primitive under Reg64s.set and RegZmms.setLegacy, Contribution.result proves at all widths w, n, m: (1) bit i of old.replaceLow a is a's bit i below n and old's bit i from n up; (2) nested writes collapse exactly: a narrower-or-equal second write gives old.replaceLow (a.replaceLow b), a wider-or-equal second write erases the first, giving old.replaceLow b; (3) two writes commute iff the written values agree on the visible overlap, a.take (min (min n m) w) = b.take (min (min n m) w); (4) the fiber over a fixed old is exactly a.take w = a'.take w; (5) the image is exactly the values t with t.drop n = old.drop n; (6) distinct written values can collide iff w < n, and the old value can matter iff n < w.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; BitVec.replaceLow is the write primitive every partial-register and legacy-AVX write in Kraken.X64.Semantics goes through, so how nested writes collapse determines when a sequence of partial writes is a single write and when two writes can be reordered. The quantitative content is the exact width algebra: collapse by width order, commutation iff agreement on the min (min n m) w visible overlap bits, fiber exactly low-w-bit equality, image exactly the drop-n condition, and both sharpness dichotomies at w < n and n < w. The credited replaceLow result pinned when the single-write readback/preserve laws hold (n <= w) and the one-bit-past erasure; it stated no composition, commutation, fiber or image law for nested writes, which is the frontier here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-replacelow-exact-frontier (credited, PR #3503 merged), replaceLow write laws hold iff n <= w",
+      "relationship": "Nearest neighbour: single-write readback/preserve iff and one-bit-past erasure of old. It stated no law for nested writes: no collapse by width order, no commutation criterion, no fiber or image classification. The present result is that composition algebra."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-x64-partial-register-exact-frontier (credited, PR #3796 merged), Reg64s.get/set partial-register frontier",
+      "relationship": "Register-file level readback and preservation for Reg64s.set, which uses replaceLow internally. It does not classify nested replaceLow writes themselves, their commutation, fibers or image at arbitrary widths."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4042 (closed, unmerged), RegZmms.set vs setLegacy exact dichotomy",
+      "relationship": "AVX register-file dichotomy between VEX zero-extending and legacy preserving writes. The present result is at the pinned BitVec.replaceLow function itself, at all widths, about nested-write collapse and commutation, not the RegZmms dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5134 (open, in judging), kraken-blendwords-composition-algebra-exact-frontier",
+      "relationship": "Composition algebra for the immediate-selected word blend blendWords. replaceLow is a width-selected partial write; its collapse is by width order and commutation is overlap agreement, neither stated nor implied there. Disclosed as a same-shape neighbouring submission by this account."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-lane-oflanes-exact-frontier (credited), lane/ofLanes readback and mask reconstruction",
+      "relationship": "Generic lane codec exactness. It does not mention replaceLow, partial writes, or nested-write collapse."
+    }
+  ],
+  "research_direction": "Kraken x86-64 partial-write exactness: replaceLow nested-write composition algebra, commutation, fiber, image, sharpness",
+  "provenance": {
+    "discovery_basis": "Bit i of a replaceLow write is selected by i < n, so a nested write selects per bit by the two width thresholds; comparing n and m gives the two collapse forms, and the bits where the two orders differ are exactly the visible overlap below min (min n m) w. Fiber and image read off the same bit formula, and the sharpness witnesses are single bits at positions w and n. Sweep 2026-12-24 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-24: research tree has 1099 submission and 1060 artifact slugs; replacelow appears only in kraken-replacelow-exact-frontier (credited single-write iff); no bricks.json in the research tree, so credited slugs plus PR titles are the substitute index. GitHub search in the track repo: replaceLow 6 PRs (#3503 credited write-law iff, #4042 closed RegZmms set/setLegacy, #3796 credited partial-register, #4326/#4273/#4252 closed vector-move/liveness/RegZmms.get), replaceLow composition 0, replacelow-composition-algebra 0, theorem names replaceLow_comm and replaceLow_replaceLow 0. Nearest neighbours disclosed in prior_art.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: BitVec.replaceLow appends the new low part below old.drop n and setWidths to w; Reg64s.set and RegZmms.setLegacy apply it for partial and legacy writes.",
+        "title": "Kraken pinned X64 semantics: BitVec.replaceLow, Reg64s.set, RegZmms.setLegacy"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-replacelow-composition-algebra-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init and Kraken.X64.Semantics, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms propext and Quot.sound only. Locally pre-verified against exact copies of the pinned BitVec.take, BitVec.drop and BitVec.replaceLow definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Classified pinned BitVec.replaceLow at all widths: exact nested-write composition algebra (collapse by width order, commutation iff visible-overlap agreement), fiber exactly low-w-bit equality, image exactly the drop-n condition, and both sharpness dichotomies w < n and n < w; proved all components in Lean 4.36.0 with axioms propext and Quot.sound only.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes BitVec.replaceLow as pinned, at all register and write widths: it determines exactly how nested writes collapse, when two writes commute, and the fiber and image of a write. It does not address parser or encoding acceptance of partial-register instructions, flag behaviour of the surrounding Operation.interp cases, or memory operands; those are separate entry points."
+}
