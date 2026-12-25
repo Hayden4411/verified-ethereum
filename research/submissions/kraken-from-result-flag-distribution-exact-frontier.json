@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken StatusFlags.from_result exact flag distribution: pf/sf half, four cells quarter, zf singleton, flip sensitivity (formal)",
+  "claim": "For the pinned flag constructor StatusFlags.from_result (Kraken.X64.Semantics, kevaundray/kraken@6930e39c) at every width w and every remaining-flags input f, counting over all 2^w results n (formalized as Fin (2^w) with result BitVec.ofNat w n), Contribution.result proves: (1) for w >= 1 exactly 2^(w-1) results set pf; (2) for w >= 1 exactly 2^(w-1) results set sf; (3) for w >= 2 and every a b : Bool, exactly 2^(w-2) results have pf = a and sf = b, so pf and sf are exactly independent and uniformly distributed over the four cells; (4) exactly 1 result sets zf; (5) exactly 1 result sets pf and zf together; (6) no result sets sf and zf together; (7) flipping bit i of the result (xor with 2^i, i < w) toggles pf iff i < 8; (8) flipping bit i toggles sf iff i + 1 = w.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; StatusFlags.from_result is the single constructor through which every flag-writing x86-64 operation in Kraken (add/adc/inc/dec/neg/sub/sbb/cmp/test/and/or/xor/shifts) produces pf, zf and sf, so its exact output distribution determines how often each flag combination can arise from any result. The quantitative content is new: pf and sf each take each value on exactly half of all results, the four (pf, sf) cells are exactly equal at 2^(w-2) each (exact independence, not just marginals), zf is a singleton concentrated in the (pf, not sf) cell, and bit-flip sensitivity is sharp (pf sees exactly the low 8 bits, sf exactly the top bit). The credited cpop_ result gave that pf is low-byte even parity for a single result; it counted nothing and gave no joint distribution or sensitivity classification.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-cpop-parity-flag-exact-frontier (credited, PR #3539 merged), cpop_ set-bit count sharp at every width, pf is exactly low-byte even parity",
+      "relationship": "Nearest neighbour: the per-result reading of pf via cpop_. It gave no count of results setting any flag, no joint (pf, sf) cell sizes, no zf concentration and no flip-sensitivity iff. The present result is that exact distribution over all results."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5284 (open), Kraken cpop_ exact Hamming frontier: xor/and identity, sharp triangle equality iff, disjoint additivity",
+      "relationship": "Neighbouring open work on the count feeding pf: composition identities for cpop_ under xor/and/or. It states no flag distribution, cell count or sensitivity classification for from_result."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4373 (closed), Kraken CondCode.interp exact frontier: 8 of 16 codes hold, counts 48/16/32 over 64 flag states",
+      "relationship": "Counts over StatusFlags inputs to CondCode.interp, the consumer side. The present result counts over results fed into StatusFlags.from_result, the producer side; different anchor, domain and counts."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3929 (closed), Kraken x86-64 DEC/NEG exact flag frontier",
+      "relationship": "Flag behaviour of two specific operations. It does not classify the distribution of from_result over all results at every width."
+    }
+  ],
+  "research_direction": "Kraken x86-64 flag exactness: StatusFlags.from_result pf/sf/zf exact distribution, cell independence, flip sensitivity",
+  "provenance": {
+    "discovery_basis": "Flipping bit 0 toggles pf and preserves sf for w >= 2, flipping the top bit toggles sf, and both flips are involutions on the 2^w results, so pf, sf and each (pf, sf) cell split the result space exactly in half or quarters. zf holds only for the zero result, whose pf is set and sf is clear. Sweep 2026-12-25 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-25: research tree 2336 entries; slug hits from-result 0, flag-distribution 0, from_result 0, distribution only leanvm-whir-opening-distribution, cpop only kraken-cpop-parity-flag-exact-frontier; no bricks.json in the research tree, so credited slugs plus PR titles are the substitute index. GitHub search in the track repo: from_result distribution 0, flag distribution Kraken 1 (#4373 CondCode counts over flag states), pf sf count Kraken 5 (nearest #3539 credited pf parity), card_cell/bitSum_flip_parity/card_pf Kraken 0. Nearest neighbours disclosed in prior_art.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: StatusFlags.from_result computes pf from the low byte via cpop_, zf from result = 0 and sf from the result msb, passing cf/af/of through from the remaining-flags input.",
+        "title": "Kraken pinned X64 semantics: StatusFlags.from_result, BitVec.cpop_"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-from-result-flag-distribution-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.X64.Semantics and Mathlib.Data.Fintype.Card, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified against exact copies of the pinned BitVec.take, BitVec.cpopNatRec_, BitVec.cpop_, StatusFlags and StatusFlags.from_result definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Classified pinned StatusFlags.from_result at every width: pf and sf each set by exactly half of all results, each (pf, sf) cell exactly 2^(w-2) results, zf singleton with pf set and sf clear, and sharp bit-flip sensitivity (pf iff bit < 8, sf iff top bit); proved all components in Lean 4.36.0 with axioms exactly propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes StatusFlags.from_result as pinned at every width: the exact distribution of pf, sf and zf over all results and the exact bit-flip sensitivity of pf and sf. It does not address cf/af/of (passed through from the remaining-flags input), any specific flag-writing operation, CondCode interpretation, or instruction encoding and parser acceptance."
+}
