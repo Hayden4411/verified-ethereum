@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken AArch64 evalUBFM exact parameter space: bits^2 distinct functions, no aliasing beyond residues (formal)",
+  "claim": "For the pinned UBFM bitfield-move semantics evalUBFM (Kraken.AArch64.Semantics, kevaundray/kraken@6930e39c) at each register width w (W32/W64, bits = 32/64), Contribution.result proves five exact facts: (1) distinct residue pairs give distinct functions: if immr, imms, immr', imms' are all below bits and evalUBFM agrees on every source, then immr = immr' and imms = imms'; (2) the number of distinct UBFM functions is exactly bits^2 (1024 at W32, 4096 at W64); (3) the immediates act only through their residues: shifting either by bits changes nothing, so aliasing is exactly congruence mod bits; (4) output bit 0 is attainable iff imms mod bits >= immr mod bits, separating the extract form from the insert-to-top form; (5) the exact bit equation: in extract form output bit j is source bit (immr mod bits)+j for j below the field length and 0 above, in insert form it is source bit j-(bits-immr mod bits) on the top field and 0 below.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; evalUBFM is the single semantics every AArch64 UBFM (and its UBFIZ/UBFX/UXTB/UXTH/LSL aliases) executes through, so how many distinct operations its two immediates actually encode is a basic exactness question for the encoding. Prior UBFM work fixed one parameter pair and described its support, bounds and attainment; nobody compared parameter pairs. The quantitative content is new: the parameter map is injective on residues, aliasing is exactly congruence mod bits, and the operation has exactly bits^2 distinct functions at each width (1024/4096), with the extract/insert dichotomy read off output bit 0. The recovery is sharp: the all-ones source exposes the field interval and a single-bit source exposes the rotation, so no two encodings collapse.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5049 (closed, not merged), Kraken AArch64 UBFM support and sharpness frontier: bit equation, support iff, attainment, distribution, bound",
+      "relationship": "Nearest neighbour and same anchor: per-parameter support, attainment and output bound for a fixed (immr, imms). It never compared two parameter pairs, proved no injectivity in the parameters and counted no distinct UBFM functions; the present result is exactly that parameter-space classification (bits^2 distinct functions, no aliasing beyond residues)."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #3384 (closed, not merged), Kraken AArch64 UBFM bit-exact frontier: extract and insert-to-top forms, zero outside the field",
+      "relationship": "Fixed-parameter bit forms of evalUBFM. No parameter injectivity, no distinct-function count, no residue-aliasing iff; those are the quantitative content here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research slug kraken-aarch64-sbfm-bit-exact-dichotomy (credited), evalSBFM extract and insert-to-top forms with sign extension",
+      "relationship": "Credited signed sibling evalSBFM. Different anchor and statement: sign-extended field values there, parameter-space injectivity and exact function count for the unsigned evalUBFM here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4078 (closed, not merged), Kraken AArch64 evalSBFM exact frontier: modulus aliasing, per-bit sign-broadcast, SXTB/SXTH/SXTW, UBFM coincidence iff",
+      "relationship": "SBFM modulus aliasing and where SBFM coincides with UBFM. It does not classify when two UBFM parameter pairs give the same function, nor count the UBFM functions at either width."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5649 (open), Kraken AArch64 UBFM+SUB double-exponent exact frontier",
+      "relationship": "Open work composing one UBFM with a subtraction for exponent bias extraction. A single fixed composition, not the parameter space of evalUBFM itself; no overlap in statement."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5679 (closed, own claim proof-invalid no_self_defs_in_statement, merit not judged), Kraken AArch64 apply_extend exact fiber distribution",
+      "relationship": "Own neighbouring claim on BitVec.apply_extend (extended-register operand), closed proof-invalid before merit review. Different anchor, architecture feature and counting domain (source values there, parameter pairs here); disclosed as the closest own neighbouring work."
+    },
+    {
+      "reference": "Own local reserve kraken-aarch64-adds-subs-flag-distribution-exact-frontier (not yet submitted), StatusFlags.adds/subs exact flag distribution",
+      "relationship": "Own neighbouring local reserve on the ADDS/SUBS NZCV constructors. Different anchor and counts; disclosed for completeness."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5535 (closed, own claim merit-rejected 0 points), Kraken StatusFlags.from_result exact flag distribution",
+      "relationship": "Own recent x86-64 flag-distribution claim. Different architecture, anchor and form: the present result counts distinct parameterised functions, not flag outcomes over inputs."
+    }
+  ],
+  "research_direction": "Kraken AArch64 bitfield exactness: evalUBFM parameter-space injectivity and function count",
+  "provenance": {
+    "discovery_basis": "The all-ones source exposes exactly the output field interval (low interval in extract form, top interval in insert form) and a single-bit source at the rotation exposes immr through output bit 0, so (immr, imms) is recoverable from the function; immediates enter only via mod bits in the pinned definition. Sweep 2026-12-26 as in priority_evidence.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-26: research tree 2524 entries, ubfm slug 0 and no bricks.json (credited slugs plus PR titles are the substitute index); GitHub PR search in the track repo: exact slug 0, ubfm parameter space 0, UBFM distinct functions 0, UBFM parameter count 0, evalUBFM injective 0, ubfm_inj/ubfm_bit 0; open PR titles (483 fetched) contain one UBFM title, #5649 UBFM+SUB composition, disclosed in prior_art; nearest neighbours #5049/#3384/#4078 closed unmerged, SBFM credited slug, own #5679 in judging and adds-subs local reserve all disclosed. Avoids GoalT1/GoalT3/ve-mulfield-gf128/ve-leanvm-whir-fold/leanPCS #896.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: evalUBFM reduces immr/imms mod w.bits, then extracts the field [imms:immr] zero-extended when imms >= immr, else inserts the low imms+1 bits at position bits-immr.",
+        "title": "Kraken pinned AArch64 semantics: evalUBFM, RegWidth.bits/type, BitVec.take"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-aarch64-ubfm-parameter-space-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.AArch64.Semantics and Mathlib.Data.Set.Card, wrap in a fresh namespace, run lean --trust=0; Contribution.result checks with axioms exactly propext, Classical.choice, Quot.sound. Locally pre-verified in assembled form against exact copies of the pinned MemWidth/RegWidth/bits/type, BitVec.take and evalUBFM definitions (no Kraken package in the local lake env); hosted preflight/worker Lean confirms the pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Classified the pinned evalUBFM parameter space at both widths: injectivity on residue pairs, exactly bits^2 distinct functions (1024/4096), aliasing exactly congruence mod bits, extract/insert dichotomy via output bit 0, and the exact bit equation; proved all five components in Lean 4.36.0 with axioms exactly propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes evalUBFM as pinned at W32/W64: parameter injectivity on residues, the exact distinct-function count, residue aliasing, the bit-0 dichotomy and the bit equation. It does not address evalSBFM/evalBFM parameter spaces, UBFM instruction encoding validity, the UBFIZ/UBFX alias encodings as instructions, or any specific instruction sequence consuming UBFM."
+}
