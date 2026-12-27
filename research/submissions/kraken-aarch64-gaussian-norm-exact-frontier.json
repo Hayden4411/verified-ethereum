@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken AArch64 Gaussian norm exact frontier: MADD/MSUB product (a+bi)(c+di), norm multiplicativity, zero and mod-4 classification (formal)",
+  "claim": "For the pinned Kraken AArch64 semantics (Operation.interp at W64, kevaundray/kraken@6930e39c), Contribution.result proves the exact frontier of the four-instruction Gaussian product sequence MADD X4,X0,X2,XZR; MSUB X4,X1,X3,X4; MADD X5,X0,X3,XZR; MADD X5,X1,X2,X5, for a,b,c,d in X0,X1,X2,X3 at most 9999 with bd at most ac: (1) the exact final machine state, with X4 holding ac-bd and X5 holding ad+bc as BitVec values; (2) the component equations (ac-bd).toNat + bd = ac and (ad+bc).toNat = ad+bc in Nat; (3) norm multiplicativity (ac-bd)^2+(ad+bc)^2 = (a^2+b^2)(c^2+d^2) in Nat; (4) the zero classification, the product vanishes exactly when a=b=0 or c=d=0, and the mod-4 obstruction, the norm is never 3 mod 4.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; Operation.interp is the single AArch64 execution semantics, and short instruction sequences with exact invariants are the credited frontier genre on this track. There is no Gaussian-integer operation in the pinned semantics. The quantitative content is new: the MADD/MSUB composition is exactly the Gaussian product (a+bi)(c+di), its norm is multiplicative, the product vanishes exactly when a factor does, and the norm avoids 3 mod 4, the classical sum-of-two-squares obstruction. No fiber, distribution, parameter-space, flag or composition-algebra shape is used.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5661 (merged), Kraken AArch64 Pell silver-ratio step frontier: 4-instruction norm sign flip and alternating Pell equation",
+      "relationship": "Nearest merged sequence-invariant neighbour: a two-register linear recurrence (x,y)->(x+2y,x+y) flipping the Pell norm x^2-2y^2. The present sequence is a four-register Gaussian product (a+bi)(c+di) via MADD/MSUB with norm multiplicativity, zero classification and mod-4 obstruction; different recurrence, invariant and instructions."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5951 (merged, credited 475), Kraken AArch64 Markov mutation exact frontier: ADD/MADD/SUB Vieta step preserves x^2+y^2+z^2=3xyz",
+      "relationship": "Own credited verified submission, disclosed: a three-instruction Vieta mutation preserving the cubic Markov equation, with involution and descent trichotomy. The present result is structurally different: a four-instruction Gaussian product with multiplicative norm, no cubic invariant, no involution or descent."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5493 (closed, not merged), Kraken AArch64 Fibonacci doubling exact frontier: ADD/SUB/MADD pair, Cassini invariant squares",
+      "relationship": "Fibonacci doubling identities and Cassini invariant. Different sequence and invariant: here MADD/MSUB forms the Gaussian product components ac-bd and ad+bc and the norm multiplies exactly."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4113 (closed, not merged), Kraken AArch64 MADD/MSUB exact frontier: pair conservation, signed/unsigned wrap, equality roots",
+      "relationship": "Fixed single-instruction MADD/MSUB algebra. It does not compose four instructions into a Gaussian product, prove norm multiplicativity, or classify the zero locus and mod-4 residue; those are the content here."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4175 (merged), Kraken AArch64 widening/high multiply exact frontier: SMULH/UMULH/SMADDL/UMADDL/SMSUBL/UMSUBL",
+      "relationship": "Credited widening and high-multiply instruction semantics. The present MADD/MSUB use is the ordinary low multiply-accumulate/subtract inside a four-instruction sequence; no widening semantics are claimed."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5200 (closed, not merged), Kraken AArch64 Newton inverse: odd iff invertible, exact frontier",
+      "relationship": "Modular-inverse Newton iteration for a single register. No Gaussian product, no norm multiplicativity, no zero or mod-4 classification; only the generic sequence-over-Operation.interp genre is shared."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5770 (closed, merit rejected after provisional accept), Kraken AArch64 evalUBFM parameter-space exact frontier",
+      "relationship": "Own earlier verified submission, disclosed: parameter-space injectivity/count for evalUBFM, rejected on merit. The present topic abandons parameter-space/fiber/distribution shapes for a four-instruction Gaussian product sequence with norm multiplicativity and exact zero/mod-4 classification."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5535 (closed, merit rejected), Kraken from-result flag-distribution exact frontier",
+      "relationship": "Own earlier verified flag-distribution submission, disclosed as a rejected shape. The present result is structurally different: no flags, no distribution or fiber count, only exact state, component equations, norm multiplicativity and zero/mod-4 classification."
+    }
+  ],
+  "research_direction": "Kraken AArch64 sequence exactness: Gaussian product norm multiplicativity, zero, mod-4",
+  "provenance": {
+    "discovery_basis": "The Gaussian product (a+bi)(c+di) = (ac-bd)+(ad+bc)i splits into two multiply-accumulate chains: MADD forms ac and MSUB subtracts bd, MADD forms ad and MADD accumulates bc, so four pinned instructions compute both components; the Brahmagupta-Fibonacci identity then gives norm multiplicativity, from which the zero classification and the mod-4 sum-of-two-squares obstruction follow.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-27: research tree 2706 entries, gaussian and brahmagupta paths 0 and no bricks.json (credited slugs plus PR titles are the substitute index); credited-slug list has no gaussian/brahmagupta/complex-product entry; GitHub PR search in the track repo: gaussian 0, brahmagupta 0, complex multiplication 0, exact slug 0; code search gaussian/brahmagupta/exact slug 0; nearest neighbours are merged Pell step #5661, own in-judging Markov mutation #5951, closed Fibonacci doubling #5493 and Newton inverse #5200, none a Gaussian product.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: Operation.interp branches for MADD (val1*val2+val3) and MSUB (val3-val1*val2) at W64, with Reg64s get/set and MachineData.setRegOrZr register threading.",
+        "title": "Kraken pinned AArch64 semantics: Operation.interp MADD/MSUB, Reg64s"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-aarch64-gaussian-norm-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.AArch64.Semantics, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.Ring and Mathlib.Tactic.Zify, wrap in a fresh namespace, run lean --trust=0; exit 0 and axioms exactly propext, Classical.choice, Quot.sound. Locally verified against an exact-copy stub of the pinned RegWidth/XReg/RegOrZr/Reg64s/Operation.interp MADD/MSUB branches with no added instances."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Composed the pinned MADD/MSUB sequence into the Gaussian product (a+bi)(c+di) and proved the exact final state, the component equations, norm multiplicativity (ac-bd)^2+(ad+bc)^2=(a^2+b^2)(c^2+d^2), the zero classification, and the mod-4 obstruction, under the no-wrap bound a,b,c,d at most 9999 and bd at most ac.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes the four-instruction sequence as pinned at W64 under the no-wrap bound a,b,c,d at most 9999 and bd at most ac: exact state, component equations, norm multiplicativity, zero classification and mod-4 obstruction. It does not claim anything once a product wraps W64, does not treat signed Gaussian integers or iterate the product, and does not address parser encodability of the sequence."
+}
