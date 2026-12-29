@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken AArch64 continuant exact frontier: three MADD/ADD steps compute K(a,b,c)=abc+a+c, determinant identity, gcd and parity classification (formal)",
+  "claim": "For the pinned Kraken AArch64 semantics (Operation.interp at W64, kevaundray/kraken@6930e39c), Contribution.result proves the exact frontier of the three-instruction continuant sequence MADD X3,X0,X1,XZR; MADD X3,X3,X2,X0; ADD_s X3,X3,X2, for a,b,c in X0,X1,X2 each at most 9999: (1) the exact final machine state, with X3 holding k = a*b*c+a+c and k.toNat = a.toNat*b.toNat*c.toNat+a.toNat+c.toNat; (2) the determinant identity (a*b+1)*(b*c+1) = b*k+1 in Nat; (3) the three gcd reductions gcd(k,a)=gcd(c,a), gcd(k,c)=gcd(a,c), gcd(k,b)=gcd(a+c,b); (4) the parity dichotomy: k even iff a,c both even or a,c odd with b even; (5) the sharp small-value classification k=0 iff a=c=0 and k=1 iff (a=1,c=0) or (a=0,c=1), with recovery k-a-c = a*b*c.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; Operation.interp is the single AArch64 execution semantics, and short instruction sequences with exact invariants are the credited frontier genre on this track. There is no continuant or continued-fraction operation in the pinned semantics. The quantitative content is new: the MADD/MADD/ADD composition is exactly the three-term continuant K(a,b,c)=abc+a+c, it satisfies the SL(2) determinant identity (ab+1)(bc+1)=bK+1, its gcd against each input reduces exactly to gcd(c,a), gcd(a,c) and gcd(a+c,b), and its parity and 0/1 values are classified exactly. No fiber, distribution, parameter-space, composition-algebra or flag shape is used, and the root statement has only three interp steps.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5951 (merged, credited 475), Kraken AArch64 Markov mutation exact frontier: ADD/MADD/SUB Vieta step preserves x^2+y^2+z^2=3xyz",
+      "relationship": "Nearest credited sequence neighbour: a three-register Vieta mutation z->3xy-z preserving a cubic equation, with involution and descent trichotomy. The present sequence computes the continuant abc+a+c with a determinant identity, gcd reductions and parity/small-value classification; different recurrence, invariant and instructions (MADD/MADD/ADD vs ADD/MADD/SUB)."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6165 (closed, not merged), Kraken AArch64 unimodular determinant exact frontier: two widening steps compute ad-bc, integer inverse iff determinant 1 or -1",
+      "relationship": "Nearest determinant neighbour, disclosed: a 2x2 determinant ad-bc by widening multiplies with an invertibility classification. The present result is the three-term continuant of a product of three elementary SL(2) factors, computed by low MADD/ADD steps, with gcd reductions against each of the three inputs; no widening semantics and no matrix inverse are claimed."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5756 (closed, not merged), Kraken AArch64 Stern-Brocot mediant exact frontier: six ADD steps, determinant-one chain",
+      "relationship": "Determinant-one mediant chain from ADD steps only, the closest continued-fraction relative. No multiplication, no continuant value abc+a+c, no gcd or parity classification; the present MADD chain computes the numerator of [a;b;c] exactly."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5661 (merged), Kraken AArch64 Pell silver-ratio step frontier: 4-instruction norm sign flip and alternating Pell equation",
+      "relationship": "Merged two-register linear recurrence (x,y)->(x+2y,x+y) flipping the Pell norm x^2-2y^2. The present three-register continuant has no norm sign flip and no Pell equation; its content is the determinant identity and exact gcd/parity/small-value classification."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5493 (closed, not merged), Kraken AArch64 Fibonacci doubling exact frontier: ADD/SUB/MADD pair, Cassini invariant squares",
+      "relationship": "Fibonacci doubling identities and Cassini invariant. Different sequence and invariant: here two MADDs and an ADD form abc+a+c, and the Cassini-style determinant appears as (ab+1)(bc+1)=bK+1 for arbitrary inputs a,b,c, not consecutive Fibonacci numbers."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6156 (closed, merit rejected), Kraken AArch64 Pythagorean triple exact frontier: six MADD/MSUB steps give Euclid parametrization, primitivity, parity and 60-divisibility",
+      "relationship": "Own merit-rejected verified submission, disclosed: a two-parameter Euclid parametrization with primitivity and divisibility. The present result has three inputs, three steps, no parametrization or primitivity claim, and classifies gcd reductions, parity and the exact 0/1 values of the continuant instead."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6062 (closed, merit rejected), Kraken AArch64 Gaussian norm exact frontier: MADD/MSUB product (a+bi)(c+di), norm multiplicativity, zero and mod-4 classification",
+      "relationship": "Own merit-rejected product-norm submission, disclosed: a four-register Gaussian product with multiplicative norm. The present continuant is not a norm or product of two factors; it is the SL(2) continuant abc+a+c with determinant, gcd and parity classification."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6243 (closed, checker-limit), Kraken AArch64 Sophie Germain quartic exact frontier: ten MADD/ADD/SUB steps factor a^4+4b^4",
+      "relationship": "Own immediately preceding verified submission, disclosed: a ten-step quartic factorization whose canonical statement exceeded the checker limit. The present sequence is three steps with a root statement of about 2.0kB, and its content is continuant determinant/gcd/parity classification, not factorization."
+    }
+  ],
+  "research_direction": "Kraken AArch64 sequence exactness: continuant determinant identity, gcd and parity classification",
+  "provenance": {
+    "discovery_basis": "The three-term continuant K(a,b,c)=abc+a+c is the numerator of the continued fraction [a;b;c] and the (1,1) entry of the product of elementary matrices [[a,1],[1,0]] [[b,1],[1,0]] [[c,1],[1,0]], whose determinant -1 gives (ab+1)(bc+1)=bK+1; MADD forms ab, MADD accumulates abc+a and ADD adds c in three pinned instructions, and K modulo each input gives the three gcd reductions, the parity dichotomy and the exact 0/1 classification.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-29: research tree 2938 entries, continuant/brahmagupta/calkin/stern/cassini/mediant/determinant/unimodular/fibonacci paths 0 (markov 2 and pell 4 are the credited neighbours) and no bricks.json (credited slugs plus PR titles and code search are the substitute index); credited-slug list has no continuant entry; GitHub PR search in the track repo: continuant 0, Brahmagupta 0, Calkin-Wilf 0, Stern diatomic 0, exact slug 0, open continuant 0; code search continuant/Continuant 0; nearest neighbours are credited Markov #5951, closed unimodular determinant #6165, closed Stern-Brocot mediant #5756 and merged Pell step #5661, none a continuant computation.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: Operation.interp branches for MADD (val1*val2+val3) and ADD_s (shifted-register add) at W64, with ShiftRegExpr.interp, Reg64s get/set and MachineData.setRegOrZr register threading.",
+        "title": "Kraken pinned AArch64 semantics: Operation.interp MADD/ADD_s, ShiftRegExpr.interp, Reg64s"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-aarch64-continuant-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.AArch64.Semantics, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.Linarith and Mathlib.Tactic.Ring, wrap in a fresh namespace, run lean --trust=0; exit 0 and axioms exactly propext, Classical.choice, Quot.sound. Locally verified against an exact-copy stub of the pinned RegWidth/XReg/RegOrZr/Reg64s/ShiftRegExpr/Operation.interp MADD/ADD_s branches with no added instances."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Composed the pinned MADD/MADD/ADD_s sequence into the three-term continuant K(a,b,c)=abc+a+c and proved the exact final state, the determinant identity (ab+1)(bc+1)=bK+1, the three gcd reductions, the parity dichotomy, and the sharp 0/1-value classification with recovery k-a-c=abc, under the no-wrap bound a,b,c at most 9999.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes the three-instruction sequence as pinned at W64 under the no-wrap bound a,b,c at most 9999: exact state, determinant identity, gcd reductions, parity dichotomy and 0/1-value classification. It does not claim anything once abc+a+c would wrap W64, does not iterate the continuant recurrence or classify continued fractions, and does not address parser encodability of the sequence."
+}
