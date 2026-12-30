@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken AArch64 two-coin threshold exact frontier: three MADD/SUB steps compute k=ab-a-b, largest nonrepresentable sum for coprime a,b (formal)",
+  "claim": "For the pinned Kraken AArch64 semantics (Operation.interp at W64, kevaundray/kraken@6930e39c), Contribution.result proves the exact frontier of the three-instruction two-coin sequence MADD X3,X0,X1,XZR; SUB_s X3,X3,X0; SUB_s X3,X3,X1, for coprime a,b in X0,X1 with 2<=a,b<=9999: (1) the exact final machine state, with X3 holding k=a*b-a-b and k.toNat=a.toNat*b.toNat-a.toNat-b.toNat; (2) k.toNat+a.toNat+b.toNat=a.toNat*b.toNat and k.toNat+1=(a.toNat-1)*(b.toNat-1); (3) k is not representable as x*a+y*b for any x,y>=0, while every n>k is representable, so k is exactly the largest nonrepresentable sum; (4) both neighbours are representable, k+a=(a-1)*b and k+b=(b-1)*a; (5) gcd(k,a)=gcd(k,b)=1 and k is odd; (6) k=1 iff {a,b}={2,3}.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; Operation.interp is the single AArch64 execution semantics, and short instruction sequences with exact invariants are the credited frontier genre on this track. There is no coin-problem or semigroup operation in the pinned semantics. The quantitative content is new on this track: the MADD/SUB/SUB composition is exactly Sylvester's two-coin threshold k=ab-a-b, proved unattainable as x*a+y*b while every larger n is attainable, with both generator neighbours representable, gcd(k,a)=gcd(k,b)=1, k odd, and the sharp minimum k=1 iff {a,b}={2,3}. No fiber, distribution, parameter-space, composition-algebra or flag shape is used, and the root statement has only three interp steps.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6376 (closed, state rejected: statement already reserved historical after pin-rotation fresh claim), Kraken AArch64 continuant exact frontier: three MADD/ADD steps compute K(a,b,c)=abc+a+c, determinant identity, gcd and parity classification",
+      "relationship": "Nearest in-judging sequence neighbour, disclosed: a three-input continuant with determinant identity and gcd reductions against each input. The present sequence is two-input MADD/SUB/SUB computing the two-coin threshold ab-a-b, whose content is representability exactness (k unattainable, every n>k attainable), not a determinant or continued-fraction numerator."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6287 (closed, merit rejected), Kraken AArch64 evalBFM exact parameter space: bits^2 distinct insert functions, no aliasing beyond residues",
+      "relationship": "Own immediately preceding verified submission, disclosed: a bitfield-insert parameter-space classification, merit rejected. The present result uses no bitfield operation and no parameter-space counting; it is an arithmetic threshold theorem for coprime denominations with an exact representability dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5951 (merged, credited 475), Kraken AArch64 Markov mutation exact frontier: ADD/MADD/SUB Vieta step preserves x^2+y^2+z^2=3xyz",
+      "relationship": "Nearest credited sequence neighbour: a Vieta mutation preserving a cubic equation, with involution and descent trichotomy. The present MADD/SUB/SUB sequence has no invariant equation or mutation; it computes ab-a-b and proves it is exactly the largest nonrepresentable value for the two denominations."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5387 (closed, not merged), Kraken AArch64 binary GCD Stein step exact frontier: SUBS/CSNEG/UBFM/CSEL preserves Nat.gcd, sum decreases",
+      "relationship": "Nearest gcd neighbour: one Stein binary-GCD step preserving Nat.gcd. Here coprimality is a hypothesis, not preserved by a step, and the conclusions are gcd(k,a)=gcd(k,b)=1 plus the sharp representability threshold; no shift/select GCD iteration is claimed."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4459 (closed, not merged), Kraken AArch64 divmod exact frontier: UDIV/SDIV then MSUB recovers the unique remainder, zero divisor and INT_MIN/-1 exceptions",
+      "relationship": "Nearest division neighbour: UDIV/SDIV quotient-remainder recovery. The present sequence uses no division instruction; the residue-class choice in the proof is mathematical, and the statement is the exact coin threshold ab-a-b with both neighbours representable."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6298 (closed, not merged), Kraken AArch64 Cantor pairing encode exact frontier: triangular code, sharp interval, parity regimes and exact inverse",
+      "relationship": "Nearest sharp-threshold neighbour: a triangular pairing code with interval and inverse classification. The present threshold is additive-semigroup representability for coprime a,b, not an encoding; there is no triangular number, pairing inverse or interval decoding."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6165 (closed, not merged), Kraken AArch64 unimodular determinant exact frontier: two widening steps compute ad-bc, integer inverse iff determinant 1 or -1",
+      "relationship": "Nearest coprimality neighbour: a widening determinant with invertibility iff determinant +-1. The present low MADD/SUB/SUB sequence computes no determinant and no matrix inverse; coprimality of the denominations yields the exact largest unattainable sum."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6114 (closed, not merged), Kraken AArch64 Bareiss fraction-free step exact frontier: Sylvester identity makes division exact, zero pivot breaks it",
+      "relationship": "Only Sylvester-named neighbour, disclosed: the Sylvester determinant identity behind a Bareiss step. The present result is Sylvester's two-coin theorem (Frobenius number ab-a-b), a different statement with no fraction-free elimination, pivot or exact-division claim."
+    }
+  ],
+  "research_direction": "Kraken AArch64 sequence exactness: two-coin threshold, representability dichotomy and sharp neighbours",
+  "provenance": {
+    "discovery_basis": "Sylvester's two-coin theorem: for coprime denominations a,b>=2 the largest integer not representable as x*a+y*b (x,y>=0) is ab-a-b. MADD forms ab, the two SUB steps subtract a and b. Nonrepresentability follows because x*a+y*b=ab-a-b would give (x+1)*a+(y+1)*b=ab, forcing a|(y+1) and b|(x+1) by coprimality, hence a sum of at least 2ab; representability above the threshold chooses the residue class y in [0,a) with y*b=n (mod a), so y*b<=k+a<n+a and the quotient (n-y*b)/a is a valid coefficient.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-29: research tree 2984 entries / 1487 submissions, sylvester/semigroup/mcnugget/postage/two-coin slugs 0 (coin hits are RPM/zero-permutation, frobenius hits are field Frobenius), and no bricks.json (credited slugs plus PR titles and code search are the substitute index); GitHub PR search in the track repo: coin semigroup 0, McNugget 0, largest nonrepresentable 0, exact slug 0, Sylvester 1 (closed Bareiss #6114, determinant identity, disclosed); code search two-coin-threshold/coin-semigroup/sylvester-coin/frobeniusNumber_pair 0; nearest neighbours are in-judging continuant #6376, merit-rejected BFM parameter-space #6287 and credited Markov #5951, none a coin threshold.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: Operation.interp branches for MADD (val1*val2+val3) and SUB_s (shifted-register subtract) at W64, with ShiftRegExpr.interp, Reg64s get/set and MachineData.setRegOrZr register threading.",
+        "title": "Kraken pinned AArch64 semantics: Operation.interp MADD/SUB_s, ShiftRegExpr.interp, Reg64s"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-aarch64-two-coin-threshold-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.AArch64.Semantics, Mathlib.Data.Nat.ModEq, Mathlib.Data.ZMod.Basic, Mathlib.Tactic.IntervalCases, Mathlib.Tactic.Linarith and Mathlib.Tactic.Ring, wrap in a fresh namespace, run lean --trust=0; exit 0 and axioms exactly propext, Classical.choice, Quot.sound. Locally verified against an exact-copy stub of the pinned RegWidth/XReg/RegOrZr/Reg64s/ShiftRegExpr/Operation.interp MADD/SUB_s branches with no added instances."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Composed the pinned MADD/SUB_s/SUB_s sequence into Sylvester's two-coin threshold k=ab-a-b for coprime a,b and proved the exact final state, nonrepresentability of k, representability of every n>k, both sharp neighbours k+a=(a-1)*b and k+b=(b-1)*a, gcd(k,a)=gcd(k,b)=1, oddness, and k=1 iff {a,b}={2,3}, under the no-wrap bound a,b at most 9999.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes the three-instruction sequence as pinned at W64 for coprime denominations 2<=a,b<=9999: exact state and the exact representability threshold k=ab-a-b. It does not claim anything for non-coprime denominations, once a*b would wrap W64, for three or more denominations, or about parser encodability of the sequence."
+}
