@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken AArch64 triangle area16 exact frontier: eleven ADD/SUB/MADD steps compute k=s*x*y*z=16*area^2, degenerate iff a=b+c, 27k<=s^4 sharp (formal)",
+  "claim": "For the pinned Kraken AArch64 semantics (Operation.interp at W64, kevaundray/kraken@6930e39c), Contribution.result proves the exact frontier of the eleven-instruction triangle-area sequence ADD/ADD/ADD/SUB/SUB/ADD/ADD/SUB/MADD/MADD/MADD for sorted sides c<=b<=a<=9999 in X0,X1,X2 with a<=b+c: (1) the exact final machine state, with X3=s=a+b+c, X4=x=b+c-a, X5=y=a-b+c, X6=z=a+b-c, X8=y*z and X7 holding k with k.toNat=(s*x)*(y*z) in Nat values, sixteen times the squared triangle area; (2) k.toNat+(a^4+b^4+c^4)=2(a^2b^2+b^2c^2+c^2a^2); (3) k.toNat=0 iff a=b+c, the degenerate locus; (4) 27*k.toNat<=s.toNat^4, with equality at a=b=c; (5) k.toNat mod 2 equals s.toNat mod 2, and 16 divides k.toNat when s is even; (6) k.toNat=4b^2c^2 when a^2=b^2+c^2, and k.toNat+c^4=4a^2c^2 when a=b.",
+  "novelty": "Objective connection: Policy v7 objective #1 is repo-wide exact specification at supported top-level entry points across Spec/Security/Bridge/Kraken; Operation.interp is the single AArch64 execution semantics, and short instruction sequences with exact invariants are the credited frontier genre on this track. There is no triangle-area operation in the pinned semantics. The quantitative content is new on this track: the eleven-step composition evaluates the four Heron factors and their product k=s*x*y*z, proving the quartic identity, the degenerate classification k=0 iff a=b+c, the sharp perimeter bound 27k<=s^4 attained exactly in the equilateral case stated, the parity/divisibility law, and the right and isosceles boundary values. No fiber, distribution, parameter-space, composition-algebra or flag shape is used.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6542 (merit-rejected 2026-12-31, 0 points), Kraken AArch64 Schur exact frontier: ten SUB/ADD/MADD steps compute S=(a-b)^2(a+b-c)+c(a-c)(b-c), equality iff a=b=c or c=0,a=b",
+      "relationship": "Nearest in-judging sequence neighbour, disclosed: a sorted-triple cubic inequality defect with equality regimes. The present sequence requires the triangle inequality a<=b+c and computes the quartic Heron product s*x*y*z (sixteen times squared area); its classification is degeneracy a=b+c and a sharp perimeter bound, not a Schur defect."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5773 (closed, not merged), Kraken AArch64 Heron integer-sqrt step exact frontier: UDIV/ADD/LSR fixed points, successor locus, wrap corner",
+      "relationship": "Nearest name neighbour, disclosed: Heron's method for integer square root, a one-input UDIV/ADD/LSR iteration step. The present result uses Heron's area formula for three sorted sides, no division, shift, iteration or square root; the slug avoids the occupied Heron name."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #5951 (merged, credited 475), Kraken AArch64 Markov mutation exact frontier: ADD/MADD/SUB Vieta step preserves x^2+y^2+z^2=3xyz",
+      "relationship": "Nearest credited sequence neighbour: a Vieta mutation preserving a cubic equation, with involution and descent trichotomy. The present sequence preserves no equation and mutates no variable; it evaluates the Heron product and classifies degeneracy, perimeter bound and parity."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6469 (closed, merit rejected), Kraken AArch64 two-coin threshold exact frontier: three MADD/SUB steps compute k=ab-a-b, largest nonrepresentable sum for coprime a,b",
+      "relationship": "Own recent verified submission, disclosed: a two-input coprime representability threshold, merit rejected. The present three-input triangle product has no coprimality or semigroup content; the frontier is the area identity, degenerate locus and sharp bound 27k<=s^4."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6156 (closed, merit rejected), Kraken AArch64 Pythagorean triple exact frontier",
+      "relationship": "Nearest right-triangle neighbour, disclosed: Pythagorean triples as the main object. Here a^2=b^2+c^2 is only one boundary value k=4b^2c^2 of the general Heron product for arbitrary sorted triangle sides, alongside degeneracy, bound, parity and isosceles value."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6435 (closed, not merged), Kraken AArch64 Brahmagupta-Fibonacci norm frontier: four MADD/MSUB steps",
+      "relationship": "Nearest quartic-identity neighbour: a two-square norm multiplicativity identity. The present quartic is the three-side Heron/Cayley-Menger area form 2(a^2b^2+b^2c^2+c^2a^2)-(a^4+b^4+c^4) under the triangle inequality, with no norm or MSUB step."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6437 (closed, not merged), Kraken AArch64 Cayley-Hamilton square frontier: eight MADD steps",
+      "relationship": "Nearest Cayley name neighbour, disclosed: the Cayley-Hamilton theorem for a 2x2 matrix square. The present area form is the triangle case of Cayley-Menger/Heron in side lengths only; no matrix, trace, determinant or characteristic polynomial appears."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #6062 (closed, merit rejected), Kraken AArch64 Gaussian norm exact frontier",
+      "relationship": "Own recent verified submission, disclosed: a Gaussian-integer norm identity, merit rejected. The present result is not a norm multiplicativity law; it is the exact Heron product with degenerate classification and a sharp perimeter bound."
+    }
+  ],
+  "research_direction": "Kraken AArch64 sequence exactness: Heron triangle area product, degenerate locus, sharp perimeter bound and parity",
+  "provenance": {
+    "discovery_basis": "Heron's formula: for sorted sides c<=b<=a with a<=b+c, sixteen times the squared area is (a+b+c)(b+c-a)(a-b+c)(a+b-c). Writing a=b+u, b=c+v and c=u+w (w=b+c-a, the triangle slack) makes the four factors s=4u+2v+3w, x=w, y=2u+w, z=2u+2v+w with x+y+z=s; the quartic identity is then a ring identity, k=0 forces w=0, AM-GM on x,y,z gives 27xyz<=s^3 hence 27k<=s^4 with equality at u=v=0, all four factors share the parity of w giving k=s (mod 2) and 16|k for even s, and the right/isosceles values follow from the same identity. The instruction sequence forms the four factors first, then two MADD products, so no intermediate wraps at the stated bound.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "kevaundray"
+        ],
+        "priority_evidence": "Sweep 2026-12-31: research tree 3070 entries / 1530 submissions, triangle/area16/menger/heron slugs 0, and no bricks.json (credited slugs plus PR titles and code search are the substitute index); GitHub PR search in the track repo: exact slug 0, triangle area16 0, menger 0, sixteen area 0, area squared 0, degenerate triangle 0, heron 1 closed integer-sqrt step #5773 (different object, disclosed); code search exact slug/area16_frontier/triangle area16 all 0; nearest neighbours are in-judging Schur #6542 and credited Markov #5951, none a Heron area product.",
+        "reference": "https://github.com/kevaundray/kraken/commit/6930e39c710ac5e5307612e985f97520858023ab",
+        "relationship": "Pinned definition supplying the anchor: Operation.interp branches for ADD_s and SUB_s (shifted-register add/subtract) and MADD (val1*val2+val3) at W64, with ShiftRegExpr.interp, Reg64s get/set and MachineData.setRegOrZr register threading.",
+        "title": "Kraken pinned AArch64 semantics: Operation.interp ADD_s/SUB_s/MADD, ShiftRegExpr.interp, Reg64s"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/kraken-aarch64-triangle-area16-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0: extract artifact source (import lines 0; imports are in the bundle imports array), prepend import Init, Kraken.AArch64.Semantics, Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Linarith and Mathlib.Tactic.Ring, wrap in a fresh namespace, run lean --trust=0; exit 0 and axioms exactly propext, Classical.choice, Quot.sound. Locally verified against an exact-copy stub of the pinned RegWidth/XReg/RegOrZr/Reg64s/ShiftRegExpr/Operation.interp ADD_s/SUB_s/MADD branches with no added instances."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Composed the pinned ADD/ADD/ADD/SUB/SUB/ADD/ADD/SUB/MADD/MADD/MADD sequence into the Heron triangle product k=s*x*y*z for sorted sides c<=b<=a<=9999 with a<=b+c and proved the exact final state, the quartic identity, the degenerate classification k=0 iff a=b+c, the sharp bound 27k<=s^4 with equilateral equality, the parity and 16-divisibility law, and the right and isosceles boundary values, under the no-wrap bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "limitations": "The frontier describes the eleven-instruction sequence as pinned at W64 for sorted triangle sides c<=b<=a<=9999 with a<=b+c: exact state and the exact Heron product with its degenerate locus and sharp perimeter bound. It does not claim anything for unsorted inputs or non-triangles, once the products would wrap W64, or about parser encodability of the sequence."
+}
